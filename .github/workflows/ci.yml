@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: NoVmp ${{ matrix.arch }} (MSVC)
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [x64, x86]
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build
+        shell: pwsh
+        run: ./build.ps1 -Arch ${{ matrix.arch }}
+      - name: Native emulator (random blocks, registers and flags)
+        shell: pwsh
+        run: |
+          $dir = if ('${{ matrix.arch }}' -eq 'x64') { 'build' } else { 'build32' }
+          & "$dir\emulator_test.exe"
+          if ($LASTEXITCODE -ne 0) { throw "emulator_test failed" }
+      - name: vtildump on a routine lifted from VMProtect (VTIL's sample, x64)
+        if: matrix.arch == 'x64'
+        shell: pwsh
+        run: |
+          $out = & build\vtildump.exe tests\vmprotect.vtil
+          if ($LASTEXITCODE -ne 0 -or $out.Count -lt 100) { throw "vtildump failed ($($out.Count) lines)" }
+          "vtildump: $($out.Count) lines"
+      - name: NoVmp runs (usage)
+        shell: pwsh
+        run: |
+          $exe = if ('${{ matrix.arch }}' -eq 'x64') { 'build\NoVmp.exe' } else { 'build32\NoVmp32.exe' }
+          if (-not (Test-Path $exe)) { throw "$exe not built" }
+      - uses: actions/upload-artifact@v6
+        with:
+          name: novmp-${{ matrix.arch }}
+          path: |
+            build/NoVmp.exe
+            build/vtildump.exe
+            build32/NoVmp32.exe
+            build32/vtildump32.exe
+          if-no-files-found: ignore

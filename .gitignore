@@ -1,0 +1,4 @@
+# built by build.ps1 (shipped in the releases)
+/build/
+/build32/
+/dist/
