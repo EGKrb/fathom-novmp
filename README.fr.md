@@ -46,7 +46,7 @@ VTIL choisit son architecture native à la compilation (`_M_IX86`) : compilé en
 - l'émulateur, qui exécute nativement les blocs de déchiffrement de la VM pour calculer le pointeur d'instruction suivant : assembleur x86 dans la version 32 bits (`emulator/emulator.cpp`), vérifié par [`tests/emulator_test.cpp`](tests/emulator_test.cpp) sur des blocs aléatoires (registres, parties 8 / 16 bits, drapeaux) ;
 - la génération de code x86 de VTIL dans `basic_block` (`vemit` assemblé avec l'assembleur x86).
 
-Le portage x86 est compilé, son émulateur testé, et il a été lancé sur un programme protégé avec la **démo officielle de VMProtect 3.11** (son propre programme de test, [`tests/vmp_target.c`](tests/vmp_target.c), décompressé d'abord) : NoVmp32 trouve les entrées de VM, donc la détection, la gestion de l'image et la découverte des entrées du portage x86 fonctionnent. Le traducteur x64 se comporte comme avant.
+Le portage x86 est compilé, son émulateur testé, et il **remonte VMProtect 3.0.9 x86** : sur l'échantillon devirtualizeme32, ses trois VM, enchaînées par leurs appels natifs, donnent 1054 instructions VTIL optimisées en 247, identiques à chaque exécution (les correctifs viennent de [vmpeel](https://github.com/EGKrb/vmpeel), listés dans [`third_party/FATHOM.md`](third_party/FATHOM.md)). Sur un programme protégé avec la **démo officielle de VMProtect 3.11** ([`tests/vmp_target.c`](tests/vmp_target.c), décompressé d'abord), NoVmp32 trouve les entrées de VM. Le traducteur x64 se comporte comme avant.
 
 ## Versions de VMProtect
 
