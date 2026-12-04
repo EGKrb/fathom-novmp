@@ -3,6 +3,11 @@
 This repository is the `novmp` folder of [Fathom](https://github.com/EGKrb/Fathom), on its own. Its history
 before this repository is in [Fathom's changelog](https://github.com/EGKrb/Fathom/blob/main/CHANGELOG.md).
 
+## [1.1.1] - 2026-12-04
+
+The `novmp` folder of Fathom 1.12.1: the same code, the executables built from a path that names no user (they
+held the builder's user folder in their messages and PDB path).
+
 ## [1.1.0] - 2026-12-03
 
 The `novmp` folder of Fathom 1.12.0.
