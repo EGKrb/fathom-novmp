@@ -36,6 +36,12 @@ jobs:
         run: |
           $exe = if ('${{ matrix.arch }}' -eq 'x64') { 'build\NoVmp.exe' } else { 'build32\NoVmp32.exe' }
           if (-not (Test-Path $exe)) { throw "$exe not built" }
+      - name: NoVmp on packed images (no crash, says why nothing is found)
+        shell: pwsh
+        run: |
+          $exe = if ('${{ matrix.arch }}' -eq 'x64') { 'build\NoVmp.exe' } else { 'build32\NoVmp32.exe' }
+          python tests\packed_image_test.py $exe ${{ matrix.arch }}
+          if ($LASTEXITCODE -ne 0) { throw "packed_image_test failed" }
       - uses: actions/upload-artifact@v6
         with:
           name: novmp-${{ matrix.arch }}
