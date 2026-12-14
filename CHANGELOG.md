@@ -3,7 +3,7 @@
 This repository is the `novmp` folder of [Fathom](https://github.com/EGKrb/Fathom), on its own. Its history
 before this repository is in [Fathom's changelog](https://github.com/EGKrb/Fathom/blob/main/CHANGELOG.md).
 
-## [Unreleased]
+## [1.1.2] - 2026-12-14
 
 - **No more crash on a packed image** (issue #1, NoVmp and NoVmp32): the search for VM entries read unrelated bytes of the
   file for a section that has no data in it, could take them for a VM entry, and the disassembler then read a null pointer.
